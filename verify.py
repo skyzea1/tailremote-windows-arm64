@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as temp, ZipFile(portable) as archive:
             raise ValueError(name)
     if f"{repo}/releases/download/{tag}/{source.name}" not in (bundle / "Web/index.html").read_text("utf-8"):
         raise ValueError("Viewer source link missing")
-    help_text = subprocess.check_output([str(bundle / "tailremote.com"), "--help"], timeout=30)
+    help_text = subprocess.check_output([str(bundle / "tailremote.com"), "--help"], stderr=subprocess.STDOUT, timeout=30)
     if b"Usage:" not in help_text or b"TailRemote" not in help_text:
         raise ValueError("Host/CLI smoke test failed")
     print("Packaged CLI and host passed --help")
@@ -60,7 +60,9 @@ with tempfile.TemporaryDirectory() as temp, ZipFile(portable) as archive:
     payload = root / "payload.trl2"
     payload.write_bytes(binary[start:start + 53 + 8 * records + sum(lengths)])
     decoder = Path(os.environ["RUNNER_TEMP"]) / "tr/build-ARM64/Release/test_lzma_bcj.exe"
-    subprocess.run([decoder, "--verify-trl2", payload, raw], check=True, timeout=60)
+    # The shared round-trip entry handles both formats. The TRL2 test entry also
+    # runs 10,000 mutations, which CTest covers separately on small samples.
+    subprocess.run([decoder, "--verify-trl1", payload, raw], check=True, timeout=60)
     print("Native installer decoder reproduced the portable package")
 
 
