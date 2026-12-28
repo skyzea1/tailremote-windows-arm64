@@ -1,0 +1,31 @@
+name: Windows ARM64 package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-11-arm
+    timeout-minutes: 35
+    env:
+      TAG: v2.5.1
+      UPSTREAM_SHA: 28e6ea60d7825843161a8447ddccc0a96d4c4b8b
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: LewisOrton/tailremote
+          ref: ${{ env.UPSTREAM_SHA }}
+          path: upstream
+          persist-credentials: false
+      - name: Compile, package and test on Windows 11 ARM64
+        shell: pwsh
+        run: ./build.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: windows-arm64-${{ env.TAG }}
+          path: packages/*
+          retention-days: 3
+          if-no-files-found: error
