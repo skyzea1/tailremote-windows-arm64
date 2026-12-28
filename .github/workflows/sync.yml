@@ -1,0 +1,51 @@
+name: Follow TailRemote releases
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published upstream tag (leave blank to find all missing releases)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-sync
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plan: ${{ steps.find.outputs.plan }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Find unbuilt releases
+        id: find
+        env:
+          REQUESTED: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 discover.py
+
+  release:
+    needs: discover
+    if: needs.discover.outputs.plan != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        item: ${{ fromJSON(needs.discover.outputs.plan) }}
+    name: ${{ matrix.item.tag }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/package.yml
+    with:
+      tag: ${{ matrix.item.tag }}
+      sha: ${{ matrix.item.sha }}
