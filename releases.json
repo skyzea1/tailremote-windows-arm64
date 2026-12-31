@@ -1,6 +1,6 @@
 {
   "checked_utc": "2026-12",
-  "latest": "v2.6.0",
+  "latest": "v2.6.1",
   "releases": {
     "v2.5.1": {
       "assets": {
@@ -53,6 +53,32 @@
       },
       "prerelease": false,
       "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/tag/v2.6.0"
+    },
+    "v2.6.1": {
+      "assets": {
+        "SHA256SUMS.txt": {
+          "bytes": 298,
+          "sha256": "12245077cd5cb85419e7baabfddfa56001e8950eee613c9938ce99f31cdad026",
+          "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/download/v2.6.1/SHA256SUMS.txt"
+        },
+        "TailRemote-windows-arm64-setup.exe": {
+          "bytes": 567808,
+          "sha256": "4986bdd73bf89ddabdcc7de6858e023101501f7f01b94143fb0551f688af3417",
+          "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/download/v2.6.1/TailRemote-windows-arm64-setup.exe"
+        },
+        "TailRemote-windows-arm64-source.zip": {
+          "bytes": 7556488,
+          "sha256": "39b5cba0ae52f53be68d1a982504d8cbffdf4d6d57dad0d36e3bc4c1d351cc75",
+          "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/download/v2.6.1/TailRemote-windows-arm64-source.zip"
+        },
+        "TailRemote-windows-arm64.zip": {
+          "bytes": 667187,
+          "sha256": "6f9b7809913610730040ce8b16fa8781e51e5f8e58b323bddc5e10e22fc3674a",
+          "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/download/v2.6.1/TailRemote-windows-arm64.zip"
+        }
+      },
+      "prerelease": false,
+      "url": "https://github.com/skyzea1/tailremote-windows-arm64/releases/tag/v2.6.1"
     }
   },
   "upstream": "LewisOrton/tailremote"
